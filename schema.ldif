@@ -1,0 +1,267 @@
+# Exemple de structure scolaire pour NOXSEC.LAN
+# Toutes les personnes ci-dessous sont fictives.
+# Les comptes sont crees DESACTIVES (userAccountControl: 514).
+# Apres import, definir un mot de passe pour chaque compte puis l'activer.
+#
+# Base DN : DC=noxsec,DC=lan
+# Import conseille sur le controleur Samba AD avec ldapadd en LDAPS.
+#
+# IMPORTANT : verifier qu'aucune OU/groupe/utilisateur avec ces noms n'existe deja.
+
+dn: OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: organizationalUnit
+ou: Ecole
+
+dn: OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: organizationalUnit
+ou: Utilisateurs
+
+dn: OU=Enseignants,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: organizationalUnit
+ou: Enseignants
+
+dn: OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: organizationalUnit
+ou: Eleves
+
+dn: OU=Administration,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: organizationalUnit
+ou: Administration
+
+dn: OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: organizationalUnit
+ou: Groupes
+
+dn: CN=GG-Enseignants,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: group
+cn: GG-Enseignants
+sAMAccountName: GG-Enseignants
+groupType: -2147483646
+
+dn: CN=GG-Eleves,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: group
+cn: GG-Eleves
+sAMAccountName: GG-Eleves
+groupType: -2147483646
+
+dn: CN=GG-Direction,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: group
+cn: GG-Direction
+sAMAccountName: GG-Direction
+groupType: -2147483646
+
+dn: CN=GG-IT,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: group
+cn: GG-IT
+sAMAccountName: GG-IT
+groupType: -2147483646
+
+dn: CN=GG-Classe-6A,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: group
+cn: GG-Classe-6A
+sAMAccountName: GG-Classe-6A
+groupType: -2147483646
+
+dn: CN=GG-Classe-5B,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: group
+cn: GG-Classe-5B
+sAMAccountName: GG-Classe-5B
+groupType: -2147483646
+
+dn: CN=Alice Martin,OU=Enseignants,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Alice Martin
+sn: Martin
+givenName: Alice
+displayName: Alice Martin
+sAMAccountName: alice.martin
+userPrincipalName: alice.martin@noxsec.lan
+userAccountControl: 514
+
+dn: CN=Hugo Bernard,OU=Enseignants,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Hugo Bernard
+sn: Bernard
+givenName: Hugo
+displayName: Hugo Bernard
+sAMAccountName: hugo.bernard
+userPrincipalName: hugo.bernard@noxsec.lan
+userAccountControl: 514
+
+dn: CN=Claire Dubois,OU=Administration,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Claire Dubois
+sn: Dubois
+givenName: Claire
+displayName: Claire Dubois
+sAMAccountName: claire.dubois
+userPrincipalName: claire.dubois@noxsec.lan
+userAccountControl: 514
+
+dn: CN=Adam Petit,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Adam Petit
+sn: Petit
+givenName: Adam
+displayName: Adam Petit
+sAMAccountName: adam.petit
+userPrincipalName: adam.petit@noxsec.lan
+userAccountControl: 514
+
+dn: CN=Emma Moreau,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Emma Moreau
+sn: Moreau
+givenName: Emma
+displayName: Emma Moreau
+sAMAccountName: emma.moreau
+userPrincipalName: emma.moreau@noxsec.lan
+userAccountControl: 514
+
+dn: CN=Noah Laurent,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Noah Laurent
+sn: Laurent
+givenName: Noah
+displayName: Noah Laurent
+sAMAccountName: noah.laurent
+userPrincipalName: noah.laurent@noxsec.lan
+userAccountControl: 514
+
+dn: CN=Lea Garcia,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Lea Garcia
+sn: Garcia
+givenName: Lea
+displayName: Lea Garcia
+sAMAccountName: lea.garcia
+userPrincipalName: lea.garcia@noxsec.lan
+userAccountControl: 514
+
+dn: CN=Ines Roux,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Ines Roux
+sn: Roux
+givenName: Ines
+displayName: Ines Roux
+sAMAccountName: ines.roux
+userPrincipalName: ines.roux@noxsec.lan
+userAccountControl: 514
+
+dn: CN=Louis Fournier,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+changetype: add
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: user
+cn: Louis Fournier
+sn: Fournier
+givenName: Louis
+displayName: Louis Fournier
+sAMAccountName: louis.fournier
+userPrincipalName: louis.fournier@noxsec.lan
+userAccountControl: 514
+
+# Membres des groupes : ces modifications viennent apres la creation des objets.
+
+dn: CN=GG-Enseignants,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: modify
+add: member
+member: CN=Alice Martin,OU=Enseignants,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Hugo Bernard,OU=Enseignants,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+-
+
+dn: CN=GG-Direction,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: modify
+add: member
+member: CN=Claire Dubois,OU=Administration,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+-
+
+dn: CN=GG-IT,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: modify
+add: member
+member: CN=Hugo Bernard,OU=Enseignants,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+-
+
+dn: CN=GG-Eleves,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: modify
+add: member
+member: CN=Adam Petit,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Emma Moreau,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Noah Laurent,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Lea Garcia,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Ines Roux,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Louis Fournier,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+-
+
+dn: CN=GG-Classe-6A,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: modify
+add: member
+member: CN=Adam Petit,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Emma Moreau,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Noah Laurent,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+-
+
+dn: CN=GG-Classe-5B,OU=Groupes,OU=Ecole,DC=noxsec,DC=lan
+changetype: modify
+add: member
+member: CN=Lea Garcia,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Ines Roux,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+member: CN=Louis Fournier,OU=Eleves,OU=Utilisateurs,OU=Ecole,DC=noxsec,DC=lan
+-
